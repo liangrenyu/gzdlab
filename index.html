@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GZD Lab | 基因扰动与表达图谱</title>
+  <meta name="description" content="GZD Lab 聚焦基因扰动、共表达网络与开放转录组资源，构建 GPSAdb 与 GTBAdb，让基因功能可检索、可解释、可复用。">
+  <meta name="theme-color" content="#153e32">
+  <meta property="og:title" content="GZD Lab | 从扰动出发，读出生命的网络">
+  <meta property="og:description" content="面向人类疾病的功能转录组资源与分析工具。GPSAdb 已发表于 Nucleic Acids Research；GTBAdb 2.0 预览版已上线。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="GZD Lab 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span>
+        </span>
+        <span class="brand-type">
+          <span class="brand-word">GZD<span>lab</span></span>
+          <small>Gene · Data · Discovery</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#databases" data-nav="databases">数据库</a>
+        <a href="#research" data-nav="research">研究方向</a>
+        <a href="#publications" data-nav="publications">发表成果</a>
+        <a href="#team" data-nav="team">团队</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="#databases">
+          Explore the atlases
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-toggle-label">菜单</span>
+          <span class="menu-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+    <nav aria-label="移动端导航">
+      <a href="#databases"><span>01</span>数据库</a>
+      <a href="#research"><span>02</span>研究方向</a>
+      <a href="#publications"><span>03</span>发表成果</a>
+      <a href="#team"><span>04</span>团队</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <p>Open transcriptome atlases for functional discovery.</p>
+      <a class="text-link" href="https://gpsadb.gzdlab.com" target="_blank" rel="noreferrer">gpsadb.gzdlab.com ↗</a>
+      <a class="text-link" href="https://gtbadb.gzdlab.com" target="_blank" rel="noreferrer">gtbadb.gzdlab.com ↗</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">Gene perturbation · Co-expression · Open science</p>
+            <h1 class="hero-title">
+              <span class="reveal">从扰动出发，</span>
+              <span class="reveal reveal-delay-1">读出生命的<span class="italic accent-word">网络</span>。</span>
+            </h1>
+            <p class="hero-lede reveal reveal-delay-2">
+              我们构建面向人类疾病的功能转录组资源与分析工具，让每一次基因扰动、每一个共表达关系，都成为可被检索、验证与复用的证据。
+            </p>
+            <form class="gene-search reveal reveal-delay-3" action="https://gpsadb.gzdlab.com/query" method="get" target="_blank">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+              <label class="sr-only" for="geneSearch">搜索基因扰动数据</label>
+              <input id="geneSearch" name="q" type="search" placeholder="输入基因名，例如 TP53" autocomplete="off">
+              <button type="submit">搜索</button>
+            </form>
+            <div class="search-examples reveal reveal-delay-3">
+              <span>试试</span>
+              <a href="https://gpsadb.gzdlab.com/query?q=TP53" target="_blank" rel="noreferrer">TP53</a>
+              <a href="https://gpsadb.gzdlab.com/query?q=MYC" target="_blank" rel="noreferrer">MYC</a>
+              <a href="https://gpsadb.gzdlab.com/query?q=ESR1" target="_blank" rel="noreferrer">ESR1</a>
+              <span>或</span>
+              <a href="#databases">浏览数据库</a>
+            </div>
+            <div class="hero-actions reveal reveal-delay-3">
+              <a class="button button-primary" href="#databases">
+                探索数据库
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+              </a>
+              <a class="button button-ghost" href="#publications">
+                查看研究成果
+              </a>
+            </div>
+            <div class="hero-meta reveal reveal-delay-4">
+              <span><i class="status-dot"></i> GPSAdb · NAR 2026</span>
+              <span><i class="status-dot status-dot-light"></i> GTBAdb 2.0 · Preview</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal reveal-delay-2">
+            <div class="atlas-stage">
+              <div class="atlas-card" aria-label="示意性的基因调控网络">
+                <div class="atlas-card-head">
+                  <span class="atlas-live"><i></i> Live atlas</span>
+                  <span class="atlas-release">Release 2026.10</span>
+                </div>
+
+                <div class="network-frame">
+                  <svg class="network-svg" viewBox="0 0 620 450" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#d7f57b" stop-opacity=".42"/>
+                        <stop offset="100%" stop-color="#d7f57b" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="linkGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#d7f57b" stop-opacity=".8"/>
+                        <stop offset="100%" stop-color="#d7f57b" stop-opacity=".15"/>
+                      </linearGradient>
+                      <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+                        <feGaussianBlur stdDeviation="7"/>
+                      </filter>
+                    </defs>
+
+                    <circle cx="310" cy="221" r="150" class="network-halo"/>
+                    <circle cx="310" cy="221" r="92" class="network-ring"/>
+                    <circle cx="310" cy="221" r="155" class="network-ring network-ring-faint"/>
+                    <circle cx="310" cy="221" r="58" fill="url(#coreGlow)" filter="url(#softGlow)"/>
+
+                    <g class="network-links">
+                      <path d="M310 221 L130 107" class="network-link"/>
+                      <path d="M310 221 L457 100" class="network-link"/>
+                      <path d="M310 221 L525 224" class="network-link"/>
+                      <path d="M310 221 L470 351" class="network-link"/>
+                      <path d="M310 221 L164 356" class="network-link"/>
+                      <path d="M310 221 L301 72" class="network-link network-link-muted"/>
+                      <path d="M130 107 L301 72" class="network-link network-link-muted"/>
+                      <path d="M457 100 L525 224" class="network-link network-link-muted"/>
+                      <path d="M164 356 L470 351" class="network-link network-link-muted"/>
+                    </g>
+
+                    <g class="network-node" data-gene="TP53" data-note="核心节点 · 应激反应与细胞命运">
+                      <circle cx="310" cy="221" r="43" class="node-core-outer"/>
+                      <circle cx="310" cy="221" r="32" class="node-core"/>
+                      <text x="310" y="226" class="node-core-text">TP53</text>
+                      <circle cx="310" cy="221" r="50" class="node-pulse"/>
+                    </g>
+
+                    <g class="network-node satellite" data-gene="CDKN1A" data-note="p53 靶基因 · 细胞周期阻滞" tabindex="0">
+                      <circle cx="130" cy="107" r="26" class="satellite-halo"/>
+                      <circle cx="130" cy="107" r="6" class="satellite-dot"/>
+                      <text x="130" y="84" class="satellite-label">CDKN1A</text>
+                    </g>
+                    <g class="network-node satellite" data-gene="MDM2" data-note="负反馈调控 · p53 稳定性" tabindex="0">
+                      <circle cx="457" cy="100" r="26" class="satellite-halo"/>
+                      <circle cx="457" cy="100" r="6" class="satellite-dot"/>
+                      <text x="457" y="77" class="satellite-label">MDM2</text>
+                    </g>
+                    <g class="network-node satellite" data-gene="BAX" data-note="p53 靶基因 · 凋亡效应" tabindex="0">
+                      <circle cx="525" cy="224" r="26" class="satellite-halo"/>
+                      <circle cx="525" cy="224" r="6" class="satellite-dot"/>
+                      <text x="525" y="259" class="satellite-label">BAX</text>
+                    </g>
+                    <g class="network-node satellite" data-gene="GADD45A" data-note="DNA 损伤应答 · 生长停滞" tabindex="0">
+                      <circle cx="470" cy="351" r="26" class="satellite-halo"/>
+                      <circle cx="470" cy="351" r="6" class="satellite-dot"/>
+                      <text x="470" y="388" class="satellite-label">GADD45A</text>
+                    </g>
+                    <g class="network-node satellite" data-gene="BBC3" data-note="p53 靶基因 · PUMA 凋亡通路" tabindex="0">
+                      <circle cx="164" cy="356" r="26" class="satellite-halo"/>
+                      <circle cx="164" cy="356" r="6" class="satellite-dot"/>
+                      <text x="164" y="393" class="satellite-label">BBC3</text>
+                    </g>
+                  </svg>
+
+                  <div class="network-readout" aria-live="polite">
+                    <span class="readout-index">Node 00</span>
+                    <strong data-readout-gene>TP53</strong>
+                    <span data-readout-note>核心节点 · 应激反应与细胞命运</span>
+                  </div>
+                </div>
+
+                <div class="atlas-card-foot">
+                  <div><strong>42,235</strong><span>RNA-seq samples</span></div>
+                  <div><strong>2,810</strong><span>perturbed genes</span></div>
+                  <div><strong>1,063</strong><span>cell lines</span></div>
+                </div>
+              </div>
+
+              <div class="floating-stat" aria-hidden="true">
+                <span>Signature match</span>
+                <strong>G-score</strong>
+                <div class="tiny-bars">
+                  <i style="--h: 36%"></i>
+                  <i style="--h: 62%"></i>
+                  <i style="--h: 48%"></i>
+                  <i style="--h: 86%"></i>
+                  <i style="--h: 72%"></i>
+                  <i style="--h: 100%"></i>
+                </div>
+                <em>fastGPSA · ready</em>
+              </div>
+            </div>
+            <p class="visual-note">示意图：以 p53 网络为例展示从扰动到功能推断的研究逻辑。</p>
+          </div>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="metric">
+            <span class="metric-value" data-count="7665">7,665</span>
+            <span class="metric-label">扰动转录组数据集</span>
+            <small>GPSAdb</small>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="42235">42,235</span>
+            <span class="metric-label">扰动 RNA-seq 样本</span>
+            <small>GPSAdb</small>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="19320">19,320</span>
+            <span class="metric-label">共表达分析样本</span>
+            <small>GTBAdb</small>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="103">103</span>
+            <span class="metric-label">肿瘤、组织与细胞谱系</span>
+            <small>GTBAdb</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-strip" aria-hidden="true">
+      <div class="signal-track">
+        <span>Open data</span><i>✦</i><span>Reproducible analyses</span><i>✦</i><span>AI-ready resources</span><i>✦</i><span>CC BY 4.0</span><i>✦</i><span>From perturbation to function</span><i>✦</i>
+        <span>Open data</span><i>✦</i><span>Reproducible analyses</span><i>✦</i><span>AI-ready resources</span><i>✦</i><span>CC BY 4.0</span><i>✦</i><span>From perturbation to function</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section databases-section" id="databases">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker reveal">
+            <span>01</span>
+            <p>Databases / 数据资源</p>
+          </div>
+          <div class="heading-copy reveal">
+            <h2>两座图谱，<br><em>一条</em>从功能到机制的路径。</h2>
+            <p>一个回答“扰动之后发生了什么”，一个回答“哪些基因在空间与疾病情境中共同工作”。两套资源共享统一的数据语言，也从不同方向逼近同一个问题：基因究竟如何发挥功能。</p>
+          </div>
+        </div>
+
+        <div class="database-grid">
+          <article class="database-card database-card-gpsa reveal tilt-card">
+            <div class="db-card-top">
+              <div class="db-wordmark">GPSAdb<span>®</span></div>
+              <span class="status-pill status-pill-solid">Published · NAR 2026</span>
+            </div>
+
+            <div class="db-title-row">
+              <div>
+                <p class="db-number">Atlas No. 01 / Perturbation</p>
+                <h3>扰动转录组<br>图谱</h3>
+              </div>
+              <div class="heatmap-art" aria-hidden="true">
+                <div class="heatmap-legend"><span>−</span><span>Expression change</span><span>+</span></div>
+                <div class="heatmap-grid">
+                  <i style="--c:#173e31"></i><i style="--c:#255b43"></i><i style="--c:#5e8e60"></i><i style="--c:#b3c96d"></i><i style="--c:#d7f57b"></i><i style="--c:#f4a27e"></i><i style="--c:#c95f52"></i><i style="--c:#6f2926"></i>
+                  <i style="--c:#122f27"></i><i style="--c:#678861"></i><i style="--c:#d7f57b"></i><i style="--c:#f6ffd8"></i><i style="--c:#ee9b76"></i><i style="--c:#d26553"></i><i style="--c:#7a302a"></i><i style="--c:#321a1a"></i>
+                  <i style="--c:#203d33"></i><i style="--c:#315b45"></i><i style="--c:#8fa463"></i><i style="--c:#d7f57b"></i><i style="--c:#f5b18d"></i><i style="--c:#bd544b"></i><i style="--c:#572421"></i><i style="--c:#241a19"></i>
+                  <i style="--c:#102a23"></i><i style="--c:#4d7857"></i><i style="--c:#b4cb6c"></i><i style="--c:#f0f7bf"></i><i style="--c:#e1846a"></i><i style="--c:#9b403b"></i><i style="--c:#421e1b"></i><i style="--c:#1b1716"></i>
+                </div>
+              </div>
+            </div>
+
+            <p class="db-description">把成千上万次基因扰动放进统一的分析框架，观察转录组如何响应，并把响应转化为可检验的调控假设。</p>
+
+            <div class="db-stats">
+              <div class="db-stat"><strong data-count="7665">7,665</strong><span>扰动数据集</span></div>
+              <div class="db-stat"><strong data-count="42235">42,235</strong><span>RNA-seq 样本</span></div>
+              <div class="db-stat"><strong data-count="2810">2,810</strong><span>被扰动基因</span></div>
+              <div class="db-stat"><strong data-count="1063">1,063</strong><span>细胞系</span></div>
+            </div>
+
+            <div class="tool-row" aria-label="GPSAdb 主要工具">
+              <span>Browse</span><span>Query</span><span>BioTrigger</span><span>fastGPSA</span><span>MCP</span>
+            </div>
+
+            <div class="db-actions">
+              <a class="button button-light" href="https://gpsadb.gzdlab.com" target="_blank" rel="noreferrer">
+                打开 GPSAdb
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M8 6h6v6"/></svg>
+              </a>
+              <a class="text-link text-link-light" href="https://doi.org/10.1093/nar/gkaf1077" target="_blank" rel="noreferrer">阅读 NAR 论文 ↗</a>
+            </div>
+          </article>
+
+          <article class="database-card database-card-gtba reveal tilt-card">
+            <div class="db-card-top">
+              <div class="db-wordmark">GTBAdb<span>®</span></div>
+              <span class="status-pill">Preview · 待发表</span>
+            </div>
+
+            <div class="db-title-row">
+              <div>
+                <p class="db-number">Atlas No. 02 / Co-expression</p>
+                <h3>共表达与<br>功能注释图谱</h3>
+              </div>
+              <div class="scatter-art" aria-hidden="true">
+                <svg viewBox="0 0 260 160">
+                  <g class="scatter-grid">
+                    <path d="M20 20V140H240"/>
+                    <path d="M20 80H240M130 20V140"/>
+                  </g>
+                  <path d="M20 126 C56 112 76 91 105 90 S164 66 202 34" class="scatter-line"/>
+                  <circle cx="42" cy="119" r="3"/><circle cx="58" cy="109" r="4"/><circle cx="80" cy="100" r="3"/>
+                  <circle cx="98" cy="91" r="5"/><circle cx="117" cy="84" r="3"/><circle cx="139" cy="71" r="4"/>
+                  <circle cx="162" cy="62" r="6"/><circle cx="182" cy="47" r="3"/><circle cx="206" cy="34" r="4"/>
+                  <circle cx="90" cy="70" r="3"/><circle cx="155" cy="92" r="3"/><circle cx="209" cy="62" r="3"/>
+                  <text x="26" y="153">feature A</text>
+                  <text x="160" y="153">feature B</text>
+                </svg>
+              </div>
+            </div>
+
+            <p class="db-description">不再孤立地看一个基因，而是在肿瘤、正常组织与癌细胞系中，寻找与它共同表达的伙伴，并用通路富集解释这些关系。</p>
+
+            <div class="db-stats">
+              <div class="db-stat"><strong data-count="19320">19,320</strong><span>RNA-seq 样本</span></div>
+              <div class="db-stat"><strong data-count="103">103</strong><span>组织与癌种</span></div>
+              <div class="db-stat"><strong data-count="36834">36,834</strong><span>基因</span></div>
+              <div class="db-stat"><strong data-count="2436">2,436</strong><span>miRNA</span></div>
+            </div>
+
+            <div class="source-row" aria-label="GTBAdb 数据来源">
+              <span>TCGA</span><span>GTEx</span><span>CCLE</span><span>MSigDB</span>
+            </div>
+
+            <div class="db-actions">
+              <a class="button button-dark" href="https://gtbadb.gzdlab.com" target="_blank" rel="noreferrer">
+                预览 GTBAdb 2.0
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M8 6h6v6"/></svg>
+              </a>
+              <a class="text-link" href="https://gtbadb.gzdlab.com/about" target="_blank" rel="noreferrer">数据与方法 ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="release-note reveal">
+          <span>Data releases</span>
+          GPSAdb 2026.10.22 · GTBAdb 2026.10.23。GTBAdb 尚在发表准备中；引用时请使用官网及当前数据版本。
+        </p>
+      </div>
+    </section>
+
+    <section class="section research-section" id="research">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker reveal">
+            <span>02</span>
+            <p>Research / 研究方向</p>
+          </div>
+          <div class="heading-copy reveal">
+            <h2>让数据回答问题，<br>而不只是<span class="serif-italic">堆积</span>。</h2>
+            <p>从数据治理到机制解释，我们把转录组资源当作研究基础设施：能被搜索、能被比较、能被复现，也能被新的生物学问题不断重新使用。</p>
+          </div>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card research-card-dark research-main reveal">
+            <div class="card-index">01 / Function</div>
+            <div class="research-main-copy">
+              <h3>功能，由扰动定义。</h3>
+              <p>基因被抑制、敲除或激活之后，表达谱如何改变？我们整合不同扰动方式与细胞背景，提取可比较的转录响应，连接基因、通路与表型。</p>
+            </div>
+            <div class="perturb-flow" aria-label="从扰动到功能的研究流程">
+              <div class="flow-node"><small>Input</small><strong>Perturb</strong><span>shRNA · CRISPRi · KO</span></div>
+              <i class="flow-arrow" aria-hidden="true">→</i>
+              <div class="flow-node"><small>Measure</small><strong>Transcriptome</strong><span>42,235 samples</span></div>
+              <i class="flow-arrow" aria-hidden="true">→</i>
+              <div class="flow-node flow-node-accent"><small>Interpret</small><strong>Function</strong><span>signature · pathway</span></div>
+            </div>
+          </article>
+
+          <article class="research-card research-context reveal">
+            <div class="card-index">02 / Context</div>
+            <h3>情境，决定<br>关系的意义。</h3>
+            <p>同一个基因，在肿瘤、正常组织和细胞系中可能拥有不同的共表达伙伴。</p>
+            <div class="context-grid" aria-hidden="true">
+              <div><span>TCGA</span><strong>9,784</strong><small>tumour</small></div>
+              <div><span>GTEx</span><strong>7,858</strong><small>healthy</small></div>
+              <div><span>CCLE</span><strong>981</strong><small>cell line</small></div>
+              <div class="context-accent"><span>Normal</span><strong>697</strong><small>adjacent</small></div>
+            </div>
+          </article>
+
+          <article class="research-card research-method reveal">
+            <div class="card-index">03 / Inference</div>
+            <h3>让推断<br>可解释、可复现。</h3>
+            <p>相关性只是起点，通路、调控关系与多情境比较才构成证据链。</p>
+            <div class="pathway-bars" aria-hidden="true">
+              <div><span>Hallmark</span><i style="--w: 86%"></i><em>GSEA</em></div>
+              <div><span>KEGG</span><i style="--w: 68%"></i><em>ORA</em></div>
+              <div><span>Reactome</span><i style="--w: 77%"></i><em>NES</em></div>
+              <div><span>WikiPathways</span><i style="--w: 56%"></i><em>FDR</em></div>
+            </div>
+          </article>
+
+          <article class="research-card research-open reveal">
+            <div class="card-index">04 / Open science</div>
+            <div>
+              <h3>开放，不是附属功能，<br>而是研究基础设施。</h3>
+              <p>版本化数据、可分享链接、可下载图表与 AI-ready 接口，让资源能够真正进入他人的研究流程。</p>
+            </div>
+            <div class="open-badges" aria-label="开放科学特性">
+              <span><i>↗</i> CC BY 4.0</span>
+              <span><i>#</i> Versioned release</span>
+              <span><i>∞</i> Shareable result</span>
+              <span><i>⌘</i> MCP ready</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" id="approach">
+      <div class="container process-grid">
+        <div class="process-intro">
+          <div class="section-kicker section-kicker-light reveal">
+            <span>03</span>
+            <p>Our approach / 工作方式</p>
+          </div>
+          <h2 class="reveal">从原始数据，<br>到可复用的<span class="serif-italic">知识</span>。</h2>
+          <p class="reveal">数据库不是终点，而是一套持续演化的研究循环。每一步都留下版本、方法与被检验的痕迹。</p>
+          <a class="text-link text-link-light reveal" href="https://gtbadb.gzdlab.com/about" target="_blank" rel="noreferrer">阅读 GTBAdb 方法说明 ↗</a>
+        </div>
+
+        <ol class="process-list">
+          <li class="reveal">
+            <span class="process-number">01</span>
+            <div><h3>Curate</h3><p>收集、清洗、统一注释公共数据，记录来源与许可。</p></div>
+            <span class="process-tag">Data governance</span>
+          </li>
+          <li class="reveal">
+            <span class="process-number">02</span>
+            <div><h3>Harmonise</h3><p>统一处理流程与基因注释，让不同批次的数据可以彼此比较。</p></div>
+            <span class="process-tag">Consistency</span>
+          </li>
+          <li class="reveal">
+            <span class="process-number">03</span>
+            <div><h3>Model</h3><p>差异表达、共表达、GSEA 与 signature matching，构建多层证据。</p></div>
+            <span class="process-tag">Inference</span>
+          </li>
+          <li class="reveal">
+            <span class="process-number">04</span>
+            <div><h3>Interpret</h3><p>把统计关系翻译成调控假设，并在独立数据与实验情境中检验。</p></div>
+            <span class="process-tag">Biology</span>
+          </li>
+          <li class="reveal">
+            <span class="process-number">05</span>
+            <div><h3>Share</h3><p>以可浏览、可下载、可引用的方式发布，并持续更新与维护。</p></div>
+            <span class="process-tag">Open by default</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section publications-section" id="publications">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker reveal">
+            <span>04</span>
+            <p>Publications / 发表成果</p>
+          </div>
+          <div class="heading-copy reveal">
+            <h2>让资源被看见，<br>也让它被<span class="serif-italic">使用</span>。</h2>
+            <p>我们以数据库论文、开放数据和使用文档参与社区。以下成果与版本信息可以直接用于引用。</p>
+          </div>
+        </div>
+
+        <article class="featured-publication reveal">
+          <div class="pub-visual">
+            <span class="pub-journal">Nucleic Acids<br>Research</span>
+            <span class="pub-year">2026</span>
+            <div class="pub-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="pub-body">
+            <div class="pub-label-row">
+              <span>Latest paper</span>
+              <a href="https://doi.org/10.1093/nar/gkaf1077" target="_blank" rel="noreferrer">DOI ↗</a>
+            </div>
+            <h3>GPSAdb 2.0: an expanded atlas of gene-perturbation transcriptomes with enhanced tools for regulatory gene discovery</h3>
+            <p class="pub-authors">Shipeng Guo, Yanshuang Jiang, Jieya Zou, Mei Lu, Daxue Li, Qian Zhang, Weiwei Li, Lina Mao, Zhougeng Xu, Shengchun Liu</p>
+            <p class="pub-citation"><em>Nucleic Acids Research</em>, 2026; 54(D1): D1082–D1086.</p>
+            <div class="pub-actions">
+              <a class="button button-dark" href="https://doi.org/10.1093/nar/gkaf1077" target="_blank" rel="noreferrer">阅读论文</a>
+              <button class="button button-outline copy-button" type="button" data-copy-target="gpsaCitation">
+                复制引用
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="8" height="9" rx="1"/><path d="M5 13H4V4h8v1"/></svg>
+              </button>
+            </div>
+            <div class="pub-tags"><span>Database issue</span><span>Open access</span><span>CC BY 4.0</span></div>
+          </div>
+        </article>
+
+        <div class="publication-grid">
+          <article class="publication-card reveal">
+            <span class="pub-card-year">2022</span>
+            <div>
+              <p class="pub-card-label">Original resource</p>
+              <h3>GPSAdb: a comprehensive web resource for interactive exploration of genetic perturbation RNA-seq datasets</h3>
+              <p class="pub-authors">Shipeng Guo, Zhougeng Xu, Xiangjun Dong, Dongjie Hu, Yanshuang Jiang, Qunxian Wang, Jie Zhang, Qian Zhou, Shengchun Liu, Weihong Song</p>
+            </div>
+            <a class="text-link" href="https://doi.org/10.1093/nar/gkac1066" target="_blank" rel="noreferrer">Nucleic Acids Research · DOI ↗</a>
+          </article>
+
+          <article class="publication-card publication-card-pending reveal">
+            <span class="pub-card-year">Soon</span>
+            <div>
+              <p class="pub-card-label">Manuscript in preparation</p>
+              <h3>GTBAdb 2.0</h3>
+              <p>面向 TCGA、GTEx 与 CCLE 的共表达与 guilt-by-association 分析平台。2.0 预览版已开放，正式论文发表前请引用数据库官网及当前数据版本。</p>
+            </div>
+            <a class="text-link" href="https://gtbadb.gzdlab.com/about" target="_blank" rel="noreferrer">查看引用说明 ↗</a>
+          </article>
+        </div>
+
+        <div class="citation-source" id="gpsaCitation" hidden>Guo S, Jiang Y, Zou J, Lu M, Li D, Zhang Q, Li W, Mao L, Xu Z, Liu S. GPSAdb 2.0: an expanded atlas of gene-perturbation transcriptomes with enhanced tools for regulatory gene discovery. Nucleic Acids Research. 2026;54(D1):D1082-D1086. https://doi.org/10.1093/nar/gkaf1077</div>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker reveal">
+            <span>05</span>
+            <p>Team / 团队</p>
+          </div>
+          <div class="heading-copy reveal">
+            <h2>做数据，也做<span class="serif-italic">问题</span>。</h2>
+            <p>我们是一支横跨转录组学、计算生物学、数据库工程与疾病研究的协作团队。好的资源来自不同专长之间的持续对话。</p>
+          </div>
+        </div>
+
+        <div class="team-layout">
+          <div class="team-statement reveal">
+            <p class="team-big">"把复杂数据变成<br>别人也能使用的<span>发现。</span>"</p>
+            <div class="team-capabilities">
+              <span>Transcriptomics</span>
+              <span>Computational biology</span>
+              <span>Data engineering</span>
+              <span>Disease research</span>
+            </div>
+          </div>
+
+          <div class="author-panel reveal">
+            <div class="author-panel-head">
+              <div>
+                <p>GPSAdb 2.0 author team</p>
+                <h3>共同完成的人</h3>
+              </div>
+              <span>10 contributors</span>
+            </div>
+            <div class="author-list">
+              <span><i>SG</i>Shipeng Guo</span>
+              <span><i>YJ</i>Yanshuang Jiang</span>
+              <span><i>JZ</i>Jieya Zou</span>
+              <span><i>ML</i>Mei Lu</span>
+              <span><i>DL</i>Daxue Li</span>
+              <span><i>QZ</i>Qian Zhang</span>
+              <span><i>WL</i>Weiwei Li</span>
+              <span><i>LM</i>Lina Mao</span>
+              <span><i>ZX</i>Zhougeng Xu</span>
+              <span><i>SL</i>Shengchun Liu</span>
+            </div>
+            <p class="author-note">按 GPSAdb 2.0 论文作者顺序排列。Shipeng Guo、Yanshuang Jiang、Jieya Zou、Mei Lu 为共同第一作者；Zhougeng Xu、Shengchun Liu 为通讯作者。</p>
+          </div>
+        </div>
+
+        <div class="collaboration-banner reveal">
+          <div>
+            <span class="eyebrow">Collaborate with us</span>
+            <h2>想一起把数据<br>变成<span>机制</span>？</h2>
+          </div>
+          <div class="collaboration-copy">
+            <p>欢迎围绕数据使用、方法开发、疾病机制与开放资源建设展开合作。开始之前，可以先从两个数据库的说明页了解我们的数据与方法。</p>
+            <div class="collaboration-actions">
+              <a class="circle-link" href="https://gpsadb.gzdlab.com/about" target="_blank" rel="noreferrer" aria-label="访问 GPSAdb 关于页面">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+              </a>
+              <a class="text-link" href="https://gpsadb.gzdlab.com/about" target="_blank" rel="noreferrer">联系与交流 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="回到 GZD Lab 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-type">
+            <span class="brand-word">GZD<span>lab</span></span>
+            <small>Gene · Data · Discovery</small>
+          </span>
+        </a>
+        <p>Build accessible maps of gene function.<br>Keep them open, reproducible and useful.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <span>Resources</span>
+          <a href="https://gpsadb.gzdlab.com" target="_blank" rel="noreferrer">GPSAdb ↗</a>
+          <a href="https://gtbadb.gzdlab.com" target="_blank" rel="noreferrer">GTBAdb 2.0 ↗</a>
+          <a href="https://gtbadb.gzdlab.com/about" target="_blank" rel="noreferrer">Data & methods ↗</a>
+        </div>
+        <div>
+          <span>Explore</span>
+          <a href="#databases">数据库</a>
+          <a href="#research">研究方向</a>
+          <a href="#publications">发表成果</a>
+          <a href="#team">团队</a>
+        </div>
+        <div>
+          <span>Cite</span>
+          <a href="https://doi.org/10.1093/nar/gkaf1077" target="_blank" rel="noreferrer">GPSAdb 2.0 ↗</a>
+          <a href="https://doi.org/10.1093/nar/gkac1066" target="_blank" rel="noreferrer">GPSAdb 2022 ↗</a>
+          <a href="https://gtbadb.gzdlab.com/about" target="_blank" rel="noreferrer">GTBAdb citation ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> GZD Lab. Built for open science.</p>
+      <p>GPSAdb release 2026.10.22 · GTBAdb release 2026.10.23</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <div class="footer-word" aria-hidden="true">GZD</div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到页面顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+  </button>
+
+  <div class="toast" role="status" aria-live="polite">引用已复制到剪贴板</div>
+</body>
+</html>
