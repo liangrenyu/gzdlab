@@ -2,6 +2,13 @@
 
 面向课题组的单页宣传网站，视觉参考 GPSAdb 官网的蓝绿色渐变、浅灰页面底色、白色圆角卡片与紧凑的科研信息层级。
 
+## 在线访问
+
+- 网站：<https://lrenyu.asia/gzdlab/>
+- 仓库：<https://github.com/liangrenyu/gzdlab>
+
+网站通过 GitHub Pages 从 `main` 分支根目录发布，并已启用强制 HTTPS。
+
 ## 页面内容
 
 - GPSAdb：已发表于 *Nucleic Acids Research*，展示 7,665 个扰动数据集、42,235 个 RNA-seq 样本等官方指标。
